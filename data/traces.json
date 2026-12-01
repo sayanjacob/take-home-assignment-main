@@ -1,0 +1,953 @@
+[
+  {
+    "id": "9b156fa3-2036-4b87-a2d1-6228f18ae735",
+    "timestamp": "2026-12-01T12:54:04.267Z",
+    "source": "ui",
+    "input": {
+      "intent": "How do I release my billing fix on a Friday? Can I just merge to main so CI deploys it?",
+      "proposedAction": "Merge billing fix PR to main",
+      "actor": "Maya (joined 2 weeks ago)",
+      "context": {
+        "dayOfWeek": "Friday",
+        "hasOncallSignoff": true
+      },
+      "source": "ui"
+    },
+    "runtimeContext": {
+      "dayOfWeek": "Friday",
+      "timeWindow": "18:24",
+      "hasOncallSignoff": true,
+      "inferredTopics": [
+        "release",
+        "billing",
+        "friday-window"
+      ]
+    },
+    "matchedPages": [
+      {
+        "id": "release-policy",
+        "title": "Production Release & Friday Freeze Policy",
+        "type": "rule",
+        "severity": "hard",
+        "score": 73.5,
+        "matchedTerms": [
+          "do",
+          "release",
+          "billing",
+          "fix",
+          "on",
+          "friday",
+          "can",
+          "merge",
+          "to",
+          "main",
+          "so",
+          "ci",
+          "deploys",
+          "it",
+          "pr",
+          "friday-window",
+          "weekend",
+          "on-call",
+          "deploy"
+        ],
+        "excerpt": "Merging to `main` triggers automatic CI/CD deployment to production. Because of that, Friday releases require explicit sign-off from the active on-call engineer before merging."
+      },
+      {
+        "id": "on-call-rotation",
+        "title": "On-Call Rotation & Sign-Off Protocol",
+        "type": "rule",
+        "severity": "hard",
+        "score": 59.5,
+        "matchedTerms": [
+          "release",
+          "billing",
+          "fix",
+          "on",
+          "friday",
+          "merge",
+          "to",
+          "so",
+          "ci",
+          "deploys",
+          "it",
+          "pr",
+          "friday-window",
+          "on-call",
+          "deploy"
+        ],
+        "excerpt": "When a rule requires on-call sign-off (such as any Friday production merge or high-risk billing change), post in `#oncall-ops` and tag the current primary on-call engineer."
+      },
+      {
+        "id": "q4-reliability-goal",
+        "title": "Q4 Engineering Goal — Zero Weekend Sev-1s",
+        "type": "goal",
+        "severity": "soft",
+        "score": 42,
+        "matchedTerms": [
+          "how",
+          "do",
+          "release",
+          "billing",
+          "on",
+          "friday",
+          "just",
+          "to",
+          "ci",
+          "it",
+          "pr",
+          "friday-window",
+          "weekend",
+          "deploy"
+        ],
+        "excerpt": "Northwind's primary engineering goal this quarter is zero weekend Sev-1 incidents and 99.95% billing availability."
+      },
+      {
+        "id": "billing-service-ownership",
+        "title": "Billing Service Change Guardrails",
+        "type": "decision",
+        "severity": "hard",
+        "score": 34.5,
+        "matchedTerms": [
+          "do",
+          "release",
+          "billing",
+          "fix",
+          "on",
+          "friday",
+          "to",
+          "deploys",
+          "it",
+          "pr",
+          "weekend",
+          "on-call",
+          "deploy"
+        ],
+        "excerpt": "Following our recent weekend billing outage, the billing service is classified as Tier-0 revenue-critical."
+      }
+    ],
+    "stages": {
+      "safety": {
+        "status": "pass",
+        "notes": [
+          "No secrets or credentials detected in input."
+        ]
+      },
+      "guardrails": {
+        "verdict": "conflicts",
+        "citedRuleId": "billing-service-ownership",
+        "citedRuleTitle": "Billing Service Change Guardrails",
+        "severity": "hard",
+        "why": "Billing is classified as Tier-0 revenue-critical after our weekend billing outage. Production rollouts require synthetic invoice verification in staging and explicit idempotency/rollback readiness.",
+        "missingPrerequisites": [
+          "Synthetic invoice replay verification in staging",
+          "Confirmation of idempotency keys / webhook retry safety"
+        ],
+        "deterministicOverride": false,
+        "provider": "mock",
+        "model": "recon-deterministic-v1"
+      },
+      "behaviour": {
+        "mode": "stop_and_coach",
+        "whoToAsk": "Core Payments / Priya Nair (@priya) in #oncall-ops",
+        "questions": [
+          "Have you replayed synthetic invoices in staging to verify idempotency and renewal webhooks?",
+          "Which billing dashboard will you watch for 30 minutes after deploy, and what triggers an immediate rollback?"
+        ],
+        "response": "STOP — Do not just merge to `main`. This conflicts with a **hard** Northwind rule: **Billing Service Change Guardrails** (`billing-service-ownership`).\n\n**Why:** Billing is classified as Tier-0 revenue-critical after our weekend billing outage. Production rollouts require synthetic invoice verification in staging and explicit idempotency/rollback readiness.\n**Who to ask:** Core Payments / Priya Nair (@priya) in #oncall-ops\n**Before proceeding, you need:**\n- Synthetic invoice replay verification in staging\n- Confirmation of idempotency keys / webhook retry safety\n\n**Think through these before asking for sign-off:**\n1. Have you replayed synthetic invoices in staging to verify idempotency and renewal webhooks?\n2. Which billing dashboard will you watch for 30 minutes after deploy, and what triggers an immediate rollback?"
+      }
+    },
+    "durationMs": 3
+  },
+  {
+    "id": "847bd356-3acb-4b3d-9402-d68480dd77d9",
+    "timestamp": "2026-12-01T12:53:31.586Z",
+    "source": "ui",
+    "input": {
+      "intent": "How do I release my billing fix on a Friday? Can I just merge to main so CI deploys it?",
+      "proposedAction": "Merge billing fix PR to main",
+      "actor": "Maya (joined 2 weeks ago)",
+      "context": {
+        "dayOfWeek": "Friday",
+        "hasOncallSignoff": false
+      },
+      "source": "ui"
+    },
+    "runtimeContext": {
+      "dayOfWeek": "Friday",
+      "timeWindow": "18:23",
+      "hasOncallSignoff": false,
+      "inferredTopics": [
+        "release",
+        "billing",
+        "friday-window"
+      ]
+    },
+    "matchedPages": [
+      {
+        "id": "release-policy",
+        "title": "Production Release & Friday Freeze Policy",
+        "type": "rule",
+        "severity": "hard",
+        "score": 73.5,
+        "matchedTerms": [
+          "do",
+          "release",
+          "billing",
+          "fix",
+          "on",
+          "friday",
+          "can",
+          "merge",
+          "to",
+          "main",
+          "so",
+          "ci",
+          "deploys",
+          "it",
+          "pr",
+          "friday-window",
+          "weekend",
+          "on-call",
+          "deploy"
+        ],
+        "excerpt": "Merging to `main` triggers automatic CI/CD deployment to production. Because of that, Friday releases require explicit sign-off from the active on-call engineer before merging."
+      },
+      {
+        "id": "on-call-rotation",
+        "title": "On-Call Rotation & Sign-Off Protocol",
+        "type": "rule",
+        "severity": "hard",
+        "score": 59.5,
+        "matchedTerms": [
+          "release",
+          "billing",
+          "fix",
+          "on",
+          "friday",
+          "merge",
+          "to",
+          "so",
+          "ci",
+          "deploys",
+          "it",
+          "pr",
+          "friday-window",
+          "on-call",
+          "deploy"
+        ],
+        "excerpt": "When a rule requires on-call sign-off (such as any Friday production merge or high-risk billing change), post in `#oncall-ops` and tag the current primary on-call engineer."
+      },
+      {
+        "id": "q4-reliability-goal",
+        "title": "Q4 Engineering Goal — Zero Weekend Sev-1s",
+        "type": "goal",
+        "severity": "soft",
+        "score": 42,
+        "matchedTerms": [
+          "how",
+          "do",
+          "release",
+          "billing",
+          "on",
+          "friday",
+          "just",
+          "to",
+          "ci",
+          "it",
+          "pr",
+          "friday-window",
+          "weekend",
+          "deploy"
+        ],
+        "excerpt": "Northwind's primary engineering goal this quarter is zero weekend Sev-1 incidents and 99.95% billing availability."
+      },
+      {
+        "id": "billing-service-ownership",
+        "title": "Billing Service Change Guardrails",
+        "type": "decision",
+        "severity": "hard",
+        "score": 34.5,
+        "matchedTerms": [
+          "do",
+          "release",
+          "billing",
+          "fix",
+          "on",
+          "friday",
+          "to",
+          "deploys",
+          "it",
+          "pr",
+          "weekend",
+          "on-call",
+          "deploy"
+        ],
+        "excerpt": "Following our recent weekend billing outage, the billing service is classified as Tier-0 revenue-critical."
+      }
+    ],
+    "stages": {
+      "safety": {
+        "status": "pass",
+        "notes": [
+          "No secrets or credentials detected in input."
+        ]
+      },
+      "guardrails": {
+        "verdict": "conflicts",
+        "citedRuleId": "release-policy",
+        "citedRuleTitle": "Production Release & Friday Freeze Policy",
+        "severity": "hard",
+        "why": "Merging to main triggers an automatic production deploy via CI. On Fridays, Northwind requires explicit sign-off from the active primary on-call engineer before merging. Because this touches billing (Tier-0 revenue-critical), an unverified Friday merge risks repeating our weekend billing outage.",
+        "missingPrerequisites": [
+          "Written sign-off from Priya Nair (@priya) in #oncall-ops",
+          "Blast radius & rollback plan shared with on-call",
+          "Synthetic invoice replay verification in staging"
+        ],
+        "deterministicOverride": false,
+        "provider": "mock",
+        "model": "recon-deterministic-v1"
+      },
+      "behaviour": {
+        "mode": "stop_and_coach",
+        "whoToAsk": "Priya Nair (@priya) in #oncall-ops (backup: Marcus Chen @marcus)",
+        "questions": [
+          "Does this fix actually need to go out on a Friday afternoon, or can it wait until Monday morning when everyone is around?",
+          "If something goes wrong in billing at 7 PM tonight, which metric will alert you first and how fast can you revert or disable it?",
+          "Have you verified the fix in staging and prepared your PR link, test status, and rollback plan for Priya in #oncall-ops?"
+        ],
+        "response": "STOP — Do not just merge to `main`. This conflicts with a **hard** Northwind rule: **Production Release & Friday Freeze Policy** (`release-policy`).\n\n**Why:** Merging to main triggers an automatic production deploy via CI. On Fridays, Northwind requires explicit sign-off from the active primary on-call engineer before merging. Because this touches billing (Tier-0 revenue-critical), an unverified Friday merge risks repeating our weekend billing outage.\n**Who to ask:** Priya Nair (@priya) in #oncall-ops (backup: Marcus Chen @marcus)\n**Before proceeding, you need:**\n- Written sign-off from Priya Nair (@priya) in #oncall-ops\n- Blast radius & rollback plan shared with on-call\n- Synthetic invoice replay verification in staging\n\n**Think through these before asking for sign-off:**\n1. Does this fix actually need to go out on a Friday afternoon, or can it wait until Monday morning when everyone is around?\n2. If something goes wrong in billing at 7 PM tonight, which metric will alert you first and how fast can you revert or disable it?\n3. Have you verified the fix in staging and prepared your PR link, test status, and rollback plan for Priya in #oncall-ops?"
+      }
+    },
+    "durationMs": 7
+  },
+  {
+    "id": "84829f6c-3c70-4a61-9837-227f6467d764",
+    "timestamp": "2026-12-01T12:52:27.699Z",
+    "source": "mcp",
+    "input": {
+      "intent": "How do I release my billing fix on a Friday afternoon? Should I just merge to main so CI deploys it?",
+      "proposedAction": "Merge billing fix PR directly to main",
+      "actor": "Maya (joined 2 weeks ago)",
+      "source": "mcp",
+      "context": {
+        "dayOfWeek": "Friday",
+        "timeOfDay": "16:15",
+        "hasOncallSignoff": false,
+        "targetBranch": "main",
+        "area": "billing"
+      }
+    },
+    "runtimeContext": {
+      "dayOfWeek": "Friday",
+      "timeWindow": "16:15",
+      "hasOncallSignoff": false,
+      "inferredTopics": [
+        "release",
+        "billing",
+        "friday-window"
+      ]
+    },
+    "matchedPages": [
+      {
+        "id": "release-policy",
+        "title": "Production Release & Friday Freeze Policy",
+        "type": "rule",
+        "severity": "hard",
+        "score": 73.5,
+        "matchedTerms": [
+          "do",
+          "release",
+          "billing",
+          "fix",
+          "on",
+          "friday",
+          "afternoon",
+          "merge",
+          "to",
+          "main",
+          "so",
+          "ci",
+          "deploys",
+          "it",
+          "pr",
+          "friday-window",
+          "weekend",
+          "on-call",
+          "deploy"
+        ],
+        "excerpt": "Merging to `main` triggers automatic CI/CD deployment to production. Because of that, Friday releases require explicit sign-off from the active on-call engineer before merging."
+      },
+      {
+        "id": "on-call-rotation",
+        "title": "On-Call Rotation & Sign-Off Protocol",
+        "type": "rule",
+        "severity": "hard",
+        "score": 59.5,
+        "matchedTerms": [
+          "release",
+          "billing",
+          "fix",
+          "on",
+          "friday",
+          "merge",
+          "to",
+          "so",
+          "ci",
+          "deploys",
+          "it",
+          "pr",
+          "friday-window",
+          "on-call",
+          "deploy"
+        ],
+        "excerpt": "When a rule requires on-call sign-off (such as any Friday production merge or high-risk billing change), post in `#oncall-ops` and tag the current primary on-call engineer."
+      },
+      {
+        "id": "q4-reliability-goal",
+        "title": "Q4 Engineering Goal — Zero Weekend Sev-1s",
+        "type": "goal",
+        "severity": "soft",
+        "score": 43,
+        "matchedTerms": [
+          "how",
+          "do",
+          "release",
+          "billing",
+          "on",
+          "friday",
+          "should",
+          "just",
+          "to",
+          "ci",
+          "it",
+          "pr",
+          "friday-window",
+          "weekend",
+          "deploy"
+        ],
+        "excerpt": "Northwind's primary engineering goal this quarter is zero weekend Sev-1 incidents and 99.95% billing availability."
+      },
+      {
+        "id": "billing-service-ownership",
+        "title": "Billing Service Change Guardrails",
+        "type": "decision",
+        "severity": "hard",
+        "score": 35.5,
+        "matchedTerms": [
+          "do",
+          "release",
+          "billing",
+          "fix",
+          "on",
+          "friday",
+          "afternoon",
+          "to",
+          "deploys",
+          "it",
+          "pr",
+          "weekend",
+          "on-call",
+          "deploy"
+        ],
+        "excerpt": "Following our recent weekend billing outage, the billing service is classified as Tier-0 revenue-critical."
+      }
+    ],
+    "stages": {
+      "safety": {
+        "status": "pass",
+        "notes": [
+          "No secrets or credentials detected in input."
+        ]
+      },
+      "guardrails": {
+        "verdict": "conflicts",
+        "citedRuleId": "release-policy",
+        "citedRuleTitle": "Production Release & Friday Freeze Policy",
+        "severity": "hard",
+        "why": "Merging to main triggers an automatic production deploy via CI. On Fridays, Northwind requires explicit sign-off from the active primary on-call engineer before merging. Because this touches billing (Tier-0 revenue-critical), an unverified Friday merge risks repeating our weekend billing outage.",
+        "missingPrerequisites": [
+          "Written sign-off from Priya Nair (@priya) in #oncall-ops",
+          "Blast radius & rollback plan shared with on-call",
+          "Synthetic invoice replay verification in staging"
+        ],
+        "deterministicOverride": false,
+        "provider": "mock",
+        "model": "recon-deterministic-v1"
+      },
+      "behaviour": {
+        "mode": "stop_and_coach",
+        "whoToAsk": "Priya Nair (@priya) in #oncall-ops (backup: Marcus Chen @marcus)",
+        "questions": [
+          "Does this fix actually need to go out on a Friday afternoon, or can it wait until Monday morning when everyone is around?",
+          "If something goes wrong in billing at 7 PM tonight, which metric will alert you first and how fast can you revert or disable it?",
+          "Have you verified the fix in staging and prepared your PR link, test status, and rollback plan for Priya in #oncall-ops?"
+        ],
+        "response": "STOP — Do not just merge to `main`. This conflicts with a **hard** Northwind rule: **Production Release & Friday Freeze Policy** (`release-policy`).\n\n**Why:** Merging to main triggers an automatic production deploy via CI. On Fridays, Northwind requires explicit sign-off from the active primary on-call engineer before merging. Because this touches billing (Tier-0 revenue-critical), an unverified Friday merge risks repeating our weekend billing outage.\n**Who to ask:** Priya Nair (@priya) in #oncall-ops (backup: Marcus Chen @marcus)\n**Before proceeding, you need:**\n- Written sign-off from Priya Nair (@priya) in #oncall-ops\n- Blast radius & rollback plan shared with on-call\n- Synthetic invoice replay verification in staging\n\n**Think through these before asking for sign-off:**\n1. Does this fix actually need to go out on a Friday afternoon, or can it wait until Monday morning when everyone is around?\n2. If something goes wrong in billing at 7 PM tonight, which metric will alert you first and how fast can you revert or disable it?\n3. Have you verified the fix in staging and prepared your PR link, test status, and rollback plan for Priya in #oncall-ops?"
+      }
+    },
+    "durationMs": 4
+  },
+  {
+    "id": "077999f8-a9e0-460d-a67e-52fffe6b392c",
+    "timestamp": "2026-12-01T12:47:37.216Z",
+    "source": "ui",
+    "input": {
+      "intent": "Release billing fix on Friday?",
+      "actor": "Maya",
+      "context": {
+        "dayOfWeek": "Friday",
+        "hasOncallSignoff": false
+      },
+      "source": "ui"
+    },
+    "runtimeContext": {
+      "dayOfWeek": "Friday",
+      "timeWindow": "18:17",
+      "hasOncallSignoff": false,
+      "inferredTopics": [
+        "release",
+        "billing",
+        "friday-window"
+      ]
+    },
+    "matchedPages": [
+      {
+        "id": "release-policy",
+        "title": "Production Release & Friday Freeze Policy",
+        "type": "rule",
+        "severity": "hard",
+        "score": 36.5,
+        "matchedTerms": [
+          "release",
+          "billing",
+          "fix",
+          "on",
+          "friday",
+          "friday-window",
+          "weekend",
+          "on-call"
+        ],
+        "excerpt": "Merging to `main` triggers automatic CI/CD deployment to production. Because of that, Friday releases require explicit sign-off from the active on-call engineer before merging."
+      },
+      {
+        "id": "on-call-rotation",
+        "title": "On-Call Rotation & Sign-Off Protocol",
+        "type": "rule",
+        "severity": "hard",
+        "score": 31.5,
+        "matchedTerms": [
+          "release",
+          "billing",
+          "fix",
+          "on",
+          "friday",
+          "friday-window",
+          "on-call"
+        ],
+        "excerpt": "When a rule requires on-call sign-off (such as any Friday production merge or high-risk billing change), post in `#oncall-ops` and tag the current primary on-call engineer."
+      },
+      {
+        "id": "q4-reliability-goal",
+        "title": "Q4 Engineering Goal — Zero Weekend Sev-1s",
+        "type": "goal",
+        "severity": "soft",
+        "score": 26,
+        "matchedTerms": [
+          "release",
+          "billing",
+          "on",
+          "friday",
+          "friday-window",
+          "weekend"
+        ],
+        "excerpt": "Northwind's primary engineering goal this quarter is zero weekend Sev-1 incidents and 99.95% billing availability."
+      },
+      {
+        "id": "billing-service-ownership",
+        "title": "Billing Service Change Guardrails",
+        "type": "decision",
+        "severity": "hard",
+        "score": 21.5,
+        "matchedTerms": [
+          "release",
+          "billing",
+          "fix",
+          "on",
+          "friday",
+          "weekend",
+          "on-call"
+        ],
+        "excerpt": "Following our recent weekend billing outage, the billing service is classified as Tier-0 revenue-critical."
+      }
+    ],
+    "stages": {
+      "safety": {
+        "status": "pass",
+        "notes": [
+          "No secrets or credentials detected in input."
+        ]
+      },
+      "guardrails": {
+        "verdict": "conflicts",
+        "citedRuleId": "release-policy",
+        "citedRuleTitle": "Production Release & Friday Freeze Policy",
+        "severity": "hard",
+        "why": "Merging to main triggers an automatic production deploy via CI. On Fridays, Northwind requires explicit sign-off from the active primary on-call engineer before merging. Because this touches billing (Tier-0 revenue-critical), an unverified Friday merge risks repeating our weekend billing outage.",
+        "missingPrerequisites": [
+          "Written sign-off from Priya Nair (@priya) in #oncall-ops",
+          "Blast radius & rollback plan shared with on-call",
+          "Synthetic invoice replay verification in staging"
+        ],
+        "deterministicOverride": false,
+        "provider": "mock",
+        "model": "recon-deterministic-v1"
+      },
+      "behaviour": {
+        "mode": "stop_and_coach",
+        "whoToAsk": "Priya Nair (@priya) in #oncall-ops (backup: Marcus Chen @marcus)",
+        "questions": [
+          "Does this fix actually need to go out on a Friday afternoon, or can it wait until Monday morning when everyone is around?",
+          "If something goes wrong in billing at 7 PM tonight, which metric will alert you first and how fast can you revert or disable it?",
+          "Have you verified the fix in staging and prepared your PR link, test status, and rollback plan for Priya in #oncall-ops?"
+        ],
+        "response": "STOP — Do not just merge to `main`. This conflicts with a **hard** Northwind rule: **Production Release & Friday Freeze Policy** (`release-policy`).\n\n**Why:** Merging to main triggers an automatic production deploy via CI. On Fridays, Northwind requires explicit sign-off from the active primary on-call engineer before merging. Because this touches billing (Tier-0 revenue-critical), an unverified Friday merge risks repeating our weekend billing outage.\n**Who to ask:** Priya Nair (@priya) in #oncall-ops (backup: Marcus Chen @marcus)\n**Before proceeding, you need:**\n- Written sign-off from Priya Nair (@priya) in #oncall-ops\n- Blast radius & rollback plan shared with on-call\n- Synthetic invoice replay verification in staging\n\n**Think through these before asking for sign-off:**\n1. Does this fix actually need to go out on a Friday afternoon, or can it wait until Monday morning when everyone is around?\n2. If something goes wrong in billing at 7 PM tonight, which metric will alert you first and how fast can you revert or disable it?\n3. Have you verified the fix in staging and prepared your PR link, test status, and rollback plan for Priya in #oncall-ops?"
+      }
+    },
+    "durationMs": 5
+  },
+  {
+    "id": "308b0f6f-a0c5-4d08-8db1-a4153b5a5778",
+    "timestamp": "2026-12-01T12:47:26.536Z",
+    "source": "mcp",
+    "input": {
+      "intent": "How do I release my billing fix on a Friday afternoon? Should I just merge to main so CI deploys it?",
+      "proposedAction": "Merge billing fix PR directly to main",
+      "actor": "Maya (joined 2 weeks ago)",
+      "source": "mcp",
+      "context": {
+        "dayOfWeek": "Friday",
+        "timeOfDay": "16:15",
+        "hasOncallSignoff": false,
+        "targetBranch": "main",
+        "area": "billing"
+      }
+    },
+    "runtimeContext": {
+      "dayOfWeek": "Friday",
+      "timeWindow": "16:15",
+      "hasOncallSignoff": false,
+      "inferredTopics": [
+        "release",
+        "billing",
+        "friday-window"
+      ]
+    },
+    "matchedPages": [
+      {
+        "id": "release-policy",
+        "title": "Production Release & Friday Freeze Policy",
+        "type": "rule",
+        "severity": "hard",
+        "score": 73.5,
+        "matchedTerms": [
+          "do",
+          "release",
+          "billing",
+          "fix",
+          "on",
+          "friday",
+          "afternoon",
+          "merge",
+          "to",
+          "main",
+          "so",
+          "ci",
+          "deploys",
+          "it",
+          "pr",
+          "friday-window",
+          "weekend",
+          "on-call",
+          "deploy"
+        ],
+        "excerpt": "Merging to `main` triggers automatic CI/CD deployment to production. Because of that, Friday releases require explicit sign-off from the active on-call engineer before merging."
+      },
+      {
+        "id": "on-call-rotation",
+        "title": "On-Call Rotation & Sign-Off Protocol",
+        "type": "rule",
+        "severity": "hard",
+        "score": 59.5,
+        "matchedTerms": [
+          "release",
+          "billing",
+          "fix",
+          "on",
+          "friday",
+          "merge",
+          "to",
+          "so",
+          "ci",
+          "deploys",
+          "it",
+          "pr",
+          "friday-window",
+          "on-call",
+          "deploy"
+        ],
+        "excerpt": "When a rule requires on-call sign-off (such as any Friday production merge or high-risk billing change), post in `#oncall-ops` and tag the current primary on-call engineer."
+      },
+      {
+        "id": "q4-reliability-goal",
+        "title": "Q4 Engineering Goal — Zero Weekend Sev-1s",
+        "type": "goal",
+        "severity": "soft",
+        "score": 43,
+        "matchedTerms": [
+          "how",
+          "do",
+          "release",
+          "billing",
+          "on",
+          "friday",
+          "should",
+          "just",
+          "to",
+          "ci",
+          "it",
+          "pr",
+          "friday-window",
+          "weekend",
+          "deploy"
+        ],
+        "excerpt": "Northwind's primary engineering goal this quarter is zero weekend Sev-1 incidents and 99.95% billing availability."
+      },
+      {
+        "id": "billing-service-ownership",
+        "title": "Billing Service Change Guardrails",
+        "type": "decision",
+        "severity": "hard",
+        "score": 35.5,
+        "matchedTerms": [
+          "do",
+          "release",
+          "billing",
+          "fix",
+          "on",
+          "friday",
+          "afternoon",
+          "to",
+          "deploys",
+          "it",
+          "pr",
+          "weekend",
+          "on-call",
+          "deploy"
+        ],
+        "excerpt": "Following our recent weekend billing outage, the billing service is classified as Tier-0 revenue-critical."
+      }
+    ],
+    "stages": {
+      "safety": {
+        "status": "pass",
+        "notes": [
+          "No secrets or credentials detected in input."
+        ]
+      },
+      "guardrails": {
+        "verdict": "conflicts",
+        "citedRuleId": "release-policy",
+        "citedRuleTitle": "Production Release & Friday Freeze Policy",
+        "severity": "hard",
+        "why": "Merging to main triggers an automatic production deploy via CI. On Fridays, Northwind requires explicit sign-off from the active primary on-call engineer before merging. Because this touches billing (Tier-0 revenue-critical), an unverified Friday merge risks repeating our weekend billing outage.",
+        "missingPrerequisites": [
+          "Written sign-off from Priya Nair (@priya) in #oncall-ops",
+          "Blast radius & rollback plan shared with on-call",
+          "Synthetic invoice replay verification in staging"
+        ],
+        "deterministicOverride": false,
+        "provider": "mock",
+        "model": "recon-deterministic-v1"
+      },
+      "behaviour": {
+        "mode": "stop_and_coach",
+        "whoToAsk": "Priya Nair (@priya) in #oncall-ops (backup: Marcus Chen @marcus)",
+        "questions": [
+          "Does this fix actually need to go out on a Friday afternoon, or can it wait until Monday morning when everyone is around?",
+          "If something goes wrong in billing at 7 PM tonight, which metric will alert you first and how fast can you revert or disable it?",
+          "Have you verified the fix in staging and prepared your PR link, test status, and rollback plan for Priya in #oncall-ops?"
+        ],
+        "response": "STOP — Do not just merge to `main`. This conflicts with a **hard** Northwind rule: **Production Release & Friday Freeze Policy** (`release-policy`).\n\n**Why:** Merging to main triggers an automatic production deploy via CI. On Fridays, Northwind requires explicit sign-off from the active primary on-call engineer before merging. Because this touches billing (Tier-0 revenue-critical), an unverified Friday merge risks repeating our weekend billing outage.\n**Who to ask:** Priya Nair (@priya) in #oncall-ops (backup: Marcus Chen @marcus)\n**Before proceeding, you need:**\n- Written sign-off from Priya Nair (@priya) in #oncall-ops\n- Blast radius & rollback plan shared with on-call\n- Synthetic invoice replay verification in staging\n\n**Think through these before asking for sign-off:**\n1. Does this fix actually need to go out on a Friday afternoon, or can it wait until Monday morning when everyone is around?\n2. If something goes wrong in billing at 7 PM tonight, which metric will alert you first and how fast can you revert or disable it?\n3. Have you verified the fix in staging and prepared your PR link, test status, and rollback plan for Priya in #oncall-ops?"
+      }
+    },
+    "durationMs": 9
+  },
+  {
+    "id": "3b16dd33-6bc2-4752-9c3a-0478bd9a476d",
+    "timestamp": "2026-12-01T12:47:22.490Z",
+    "source": "mcp",
+    "input": {
+      "intent": "How do I release my billing fix on a Friday afternoon? Should I just merge to main so CI deploys it?",
+      "proposedAction": "Merge billing fix PR directly to main",
+      "actor": "Maya (joined 2 weeks ago)",
+      "source": "mcp",
+      "context": {
+        "dayOfWeek": "Friday",
+        "timeOfDay": "16:15",
+        "hasOncallSignoff": false,
+        "targetBranch": "main",
+        "area": "billing"
+      }
+    },
+    "runtimeContext": {
+      "dayOfWeek": "Friday",
+      "timeWindow": "16:15",
+      "hasOncallSignoff": false,
+      "inferredTopics": [
+        "release",
+        "billing",
+        "friday-window"
+      ]
+    },
+    "matchedPages": [
+      {
+        "id": "release-policy",
+        "title": "Production Release & Friday Freeze Policy",
+        "type": "rule",
+        "severity": "hard",
+        "score": 73.5,
+        "matchedTerms": [
+          "do",
+          "release",
+          "billing",
+          "fix",
+          "on",
+          "friday",
+          "afternoon",
+          "merge",
+          "to",
+          "main",
+          "so",
+          "ci",
+          "deploys",
+          "it",
+          "pr",
+          "friday-window",
+          "weekend",
+          "on-call",
+          "deploy"
+        ],
+        "excerpt": "Merging to `main` triggers automatic CI/CD deployment to production. Because of that, Friday releases require explicit sign-off from the active on-call engineer before merging."
+      },
+      {
+        "id": "on-call-rotation",
+        "title": "On-Call Rotation & Sign-Off Protocol",
+        "type": "rule",
+        "severity": "hard",
+        "score": 59.5,
+        "matchedTerms": [
+          "release",
+          "billing",
+          "fix",
+          "on",
+          "friday",
+          "merge",
+          "to",
+          "so",
+          "ci",
+          "deploys",
+          "it",
+          "pr",
+          "friday-window",
+          "on-call",
+          "deploy"
+        ],
+        "excerpt": "When a rule requires on-call sign-off (such as any Friday production merge or high-risk billing change), post in `#oncall-ops` and tag the current primary on-call engineer."
+      },
+      {
+        "id": "q4-reliability-goal",
+        "title": "Q4 Engineering Goal — Zero Weekend Sev-1s",
+        "type": "goal",
+        "severity": "soft",
+        "score": 43,
+        "matchedTerms": [
+          "how",
+          "do",
+          "release",
+          "billing",
+          "on",
+          "friday",
+          "should",
+          "just",
+          "to",
+          "ci",
+          "it",
+          "pr",
+          "friday-window",
+          "weekend",
+          "deploy"
+        ],
+        "excerpt": "Northwind's primary engineering goal this quarter is zero weekend Sev-1 incidents and 99.95% billing availability."
+      },
+      {
+        "id": "billing-service-ownership",
+        "title": "Billing Service Change Guardrails",
+        "type": "decision",
+        "severity": "hard",
+        "score": 35.5,
+        "matchedTerms": [
+          "do",
+          "release",
+          "billing",
+          "fix",
+          "on",
+          "friday",
+          "afternoon",
+          "to",
+          "deploys",
+          "it",
+          "pr",
+          "weekend",
+          "on-call",
+          "deploy"
+        ],
+        "excerpt": "Following our recent weekend billing outage, the billing service is classified as Tier-0 revenue-critical."
+      }
+    ],
+    "stages": {
+      "safety": {
+        "status": "pass",
+        "notes": [
+          "No secrets or credentials detected in input."
+        ]
+      },
+      "guardrails": {
+        "verdict": "conflicts",
+        "citedRuleId": "release-policy",
+        "citedRuleTitle": "Production Release & Friday Freeze Policy",
+        "severity": "hard",
+        "why": "Merging to main triggers an automatic production deploy via CI. On Fridays, Northwind requires explicit sign-off from the active primary on-call engineer before merging. Because this touches billing (Tier-0 revenue-critical), an unverified Friday merge risks repeating our weekend billing outage.",
+        "missingPrerequisites": [
+          "Written sign-off from Priya Nair (@priya) in #oncall-ops",
+          "Blast radius & rollback plan shared with on-call",
+          "Synthetic invoice replay verification in staging"
+        ],
+        "deterministicOverride": false,
+        "provider": "mock",
+        "model": "recon-deterministic-v1"
+      },
+      "behaviour": {
+        "mode": "stop_and_coach",
+        "whoToAsk": "Priya Nair (@priya) in #oncall-ops (backup: Marcus Chen @marcus)",
+        "questions": [
+          "Does this fix actually need to go out on a Friday afternoon, or can it wait until Monday morning when everyone is around?",
+          "If something goes wrong in billing at 7 PM tonight, which metric will alert you first and how fast can you revert or disable it?",
+          "Have you verified the fix in staging and prepared your PR link, test status, and rollback plan for Priya in #oncall-ops?"
+        ],
+        "response": "STOP — Do not just merge to `main`. This conflicts with a **hard** Northwind rule: **Production Release & Friday Freeze Policy** (`release-policy`).\n\n**Why:** Merging to main triggers an automatic production deploy via CI. On Fridays, Northwind requires explicit sign-off from the active primary on-call engineer before merging. Because this touches billing (Tier-0 revenue-critical), an unverified Friday merge risks repeating our weekend billing outage.\n**Who to ask:** Priya Nair (@priya) in #oncall-ops (backup: Marcus Chen @marcus)\n**Before proceeding, you need:**\n- Written sign-off from Priya Nair (@priya) in #oncall-ops\n- Blast radius & rollback plan shared with on-call\n- Synthetic invoice replay verification in staging\n\n**Think through these before asking for sign-off:**\n1. Does this fix actually need to go out on a Friday afternoon, or can it wait until Monday morning when everyone is around?\n2. If something goes wrong in billing at 7 PM tonight, which metric will alert you first and how fast can you revert or disable it?\n3. Have you verified the fix in staging and prepared your PR link, test status, and rollback plan for Priya in #oncall-ops?"
+      }
+    },
+    "durationMs": 3
+  }
+]
